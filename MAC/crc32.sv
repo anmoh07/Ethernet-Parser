@@ -1,3 +1,10 @@
+/*
+
+* Computes the Ethernet CRC-32 one byte per clock when data_valid is high.
+* Reset and init seed the checksum with 0xFFFFFFFF.
+* The module holds its state between valid bytes and outputs the bitwise complement of the running checksum.
+
+*/
 module crc32 
 (
 
@@ -18,15 +25,9 @@ assign crc = ~internal_register;
 always_ff @(posedge clk)
 begin
 
-	if (!rst_n)
+	if (!rst_n || init)
 	begin
 		internal_register <= 32'hFFFFFFFF;
-	end
-	else if (init)
-	begin
-
-		internal_register <= 32'hFFFFFFFF;
-
 	end
 	else if (data_valid)
 	begin
